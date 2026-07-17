@@ -73,24 +73,24 @@ export async function runOperation(req: OperationRequest): Promise<OperationResu
         namePattern: req.namePattern as string | undefined,
       });
     case 'add_text':
-      return addText(input, { ...(req as never), output });
+      return addText(input, { ...(req as any), output });
     case 'add_image':
-      return addImage(input, { ...(req as never), output });
+      return addImage(input, { ...(req as any), output });
     case 'add_shape':
-      return addShape(input, { ...(req as never), output });
+      return addShape(input, { ...(req as any), output });
     case 'header':
-      return headerFooter(input, 'header', { ...(req as never), output });
+      return headerFooter(input, 'header', { ...(req as any), output });
     case 'footer':
     case 'add_footer':
-      return headerFooter(input, 'footer', { ...(req as never), output });
+      return headerFooter(input, 'footer', { ...(req as any), output });
     case 'page_number':
-      return pageNumber(input, { ...(req as never), output });
+      return pageNumber(input, { ...(req as any), output });
     case 'watermark':
-      return watermark(input, { ...(req as never), output });
+      return watermark(input, { ...(req as any), output });
     case 'stamp':
-      return stamp(input, { ...(req as never), preset: req.preset as string, output });
+      return stamp(input, { ...(req as any), preset: req.preset as string, output });
     case 'encrypt':
-      return encryptPdf(input, { ...(req as never), output });
+      return encryptPdf(input, { ...(req as any), output });
     case 'decrypt':
       return decryptPdf(input, req.password as string, output);
     case 'permissions':
@@ -98,15 +98,15 @@ export async function runOperation(req: OperationRequest): Promise<OperationResu
     case 'sanitize':
       return sanitizePdf(input, output);
     case 'compress':
-      return compressPdf(input, { ...(req as never), output });
+      return compressPdf(input, { ...(req as any), output });
     case 'extract':
-      return extractText(input, { ...(req as never), output });
+      return extractText(input, { ...(req as any), output });
     case 'extract_images':
       return extractImages(input, (req.outputDir as string) ?? output, req.password as string | undefined);
     case 'extract_attachments':
       return extractAttachments(input, (req.outputDir as string) ?? output, req.password as string | undefined);
     case 'render':
-      return renderPages(input, { ...(req as never), outputDir: (req.outputDir as string) ?? output });
+      return renderPages(input, { ...(req as any), outputDir: (req.outputDir as string) ?? output });
     case 'validate':
       return validatePdf(input, {
         expectPages: req.expectPages as number | undefined,

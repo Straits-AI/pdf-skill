@@ -11,7 +11,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "fixtures": "node scripts/make-fixtures.mjs",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
     "node": ">=20"

@@ -11,7 +11,7 @@ export interface OperationManifestEntry {
   [key: string]: unknown;
 }
 
-export interface OperationResult<T = Record<string, unknown>> {
+export interface OperationResult<T = unknown> {
   ok: boolean;
   operation: string;
   input: string[];
@@ -69,7 +69,7 @@ export class ResultBuilder {
     return this.warnings;
   }
 
-  done<T = Record<string, unknown>>(output: string | undefined, summary: string, data?: T): OperationResult<T> {
+  done<T = unknown>(output: string | undefined, summary: string, data?: T): OperationResult<T> {
     return {
       ok: true,
       operation: this.operation,

@@ -32,12 +32,21 @@ program
   .description('Agent-native PDF toolkit: inspect, edit, fill, transform, secure, extract, and validate PDF documents.')
   .version('0.1.0');
 
-let jsonMode = false;
+// Detect --json from argv directly: usage errors (missing args, unknown
+// options) are raised before any action hook runs, and they must honour the
+// JSON contract too.
+let jsonMode = process.argv.includes('--json');
 program.hook('preAction', (thisCommand) => {
   const opts = thisCommand.optsWithGlobals() as { json?: boolean };
-  jsonMode = Boolean(opts.json);
+  jsonMode = jsonMode || Boolean(opts.json);
 });
 program.addOption(new Option('--json', 'emit machine-readable JSON output').default(false));
+program.exitOverride();
+program.configureOutput({
+  writeErr: (str) => {
+    if (!jsonMode) process.stderr.write(str);
+  },
+});
 
 function passwordFrom(opts: { password?: string; passwordEnv?: string }): string | undefined {
   if (opts.password !== undefined) return opts.password;
@@ -677,6 +686,19 @@ program
   );
 
 program.parseAsync(process.argv).catch((err) => {
+  const ce = err as { code?: string; exitCode?: number; message?: string };
+  if (typeof ce?.code === 'string' && ce.code.startsWith('commander.')) {
+    // Usage errors, --help, --version. Commander already wrote its output
+    // (suppressed on stderr in JSON mode); emit the JSON equivalent here.
+    process.exitCode = ce.exitCode ?? 1;
+    if (jsonMode && (ce.exitCode ?? 1) !== 0) {
+      const message = (ce.message ?? 'Invalid usage.').replace(/^error:\s*/i, '');
+      process.stdout.write(
+        JSON.stringify({ ok: false, summary: message, error: message, code: 'BAD_USAGE', warnings: [] }, null, 2) + '\n',
+      );
+    }
+    return;
+  }
   process.stderr.write(`FAIL ${err instanceof Error ? err.message : err}\n`);
   process.exitCode = 1;
 });

@@ -1,4 +1,5 @@
 import { basename } from 'node:path';
+import type { PDFFont, PDFPage, RGB } from 'pdf-lib';
 import { loadPdf, savePdf, resolveFont, needsCustomFont } from '../adapters/pdfLib.js';
 import { ResultBuilder, type OperationResult } from '../util/result.js';
 import { parsePageRange, parseOptionalPages } from '../util/pagerange.js';
@@ -90,19 +91,19 @@ export async function headerFooter(input: string, kind: Kind, opts: HeaderFooter
 }
 
 function drawSlot(
-  page: { drawText: (t: string, o: Record<string, unknown>) => void },
-  font: never,
+  page: PDFPage,
+  font: PDFFont,
   text: string,
   x: number,
   kind: Kind,
   pageHeight: number,
   margin: number,
   fontSize: number,
-  color: unknown,
+  color: RGB,
   opacity: number,
 ): void {
   const y = kind === 'header' ? pageHeight - margin - fontSize * 0.2 : margin - fontSize * 0.6;
-  page.drawText(text, { x, y, size: fontSize, font, color, opacity } as never);
+  page.drawText(text, { x, y, size: fontSize, font, color, opacity });
 }
 
 export async function pageNumber(

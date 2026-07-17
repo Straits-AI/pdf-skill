@@ -64,6 +64,7 @@ Every operation returns `{ ok, operation, output, summary, warnings, data, manif
 ```bash
 npm run fixtures     # generate fixtures/
 npm test             # end-to-end smoke suite (31 scenarios)
+npm run typecheck    # tsc --noEmit (strict, clean)
 ```
 
 Engines: pdf-lib (pages/forms/overlays/templates), qpdf (encryption/validation/compression), poppler (info/text/render/images), qrcode + bwip-js (codes), fontkit (custom fonts). Adapters isolate each engine so it can be replaced.

@@ -197,4 +197,4 @@ Structural check (qpdf), page count/encryption assertions, size, and SHA-256. `d
 
 ## Exit codes and errors
 
-`0` = ok, `1` = failed. Frequent error codes: `ENCRYPTED_INPUT` (decrypt first), `INVALID_PASSWORD`, `FONT_REQUIRED` (pass --font-file), `BAD_PAGE_RANGE`, `BAD_TEMPLATE`, `MISSING_BINARY` (run doctor).
+`0` = ok, `1` = failed. Frequent error codes: `ENCRYPTED_INPUT` (decrypt first), `INVALID_PASSWORD`, `FONT_REQUIRED` (pass --font-file), `BAD_PAGE_RANGE`, `BAD_TEMPLATE`, `MISSING_BINARY` (run doctor), `BAD_USAGE` (missing/unknown flags — check the command reference). With `--json`, every failure — including usage errors — is a JSON object on stdout.
