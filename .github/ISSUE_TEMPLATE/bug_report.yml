@@ -1,0 +1,38 @@
+name: Bug report
+description: A command produced wrong output, crashed, or violated its documented contract
+labels: [bug]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The exact CLI command (or runOperation request) you ran. Redact sensitive paths and never include passwords.
+      placeholder: node cli/pdf.cjs form fill application.pdf --data applicant.json --flatten -o out.pdf --json
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: JSON output / error
+      description: The full `--json` result or error output.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Environment (`pdf doctor --json`)
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Reproduction PDF
+      description: If possible, attach or describe a minimal PDF that reproduces the issue. Do not attach documents containing sensitive data.

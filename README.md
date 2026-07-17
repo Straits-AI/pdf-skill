@@ -1,5 +1,9 @@
 # PDF Skill
 
+[![CI](https://github.com/Straits-AI/pdf-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Straits-AI/pdf-skill/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node 20+](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](app/pdf-toolkit/package.json)
+
 An agent-native PDF operations skill: inspect, edit, fill, transform, secure, extract, and validate PDF documents through one coherent CLI and structured API.
 
 PDF handling is expressed through **document intent**, not low-level PDF manipulation commands. The toolkit inspects a document, classifies the job, routes to the right engine, executes, and validates the output — returning structured results, warnings, and machine-readable manifests for every operation.
@@ -29,6 +33,10 @@ npm install
 npm run build      # bundles dist/pdf.cjs and dist/api.cjs
 npm test           # 31-scenario end-to-end smoke suite
 ```
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, project layout, and the rules every change must keep (structured results, secret scrubbing, skill-bundle sync). Security reports go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## License
 

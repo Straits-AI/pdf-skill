@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a new capability or command
+labels: [enhancement]
+body:
+  - type: textarea
+    id: intent
+    attributes:
+      label: Document intent
+      description: What should a user or agent be able to ask for, in plain language?
+      placeholder: '"Extract all tables from this report into CSV"'
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed command / API shape
+      placeholder: pdf extract report.pdf --format csv --include-tables -o tables/
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Note if this matches a known roadmap item (OCR, redaction, annotations, table/schema extraction, template designer).
