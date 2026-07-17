@@ -1,0 +1,58 @@
+{
+  "templateId": "invoice-v1",
+  "basePdf": "invoice-base.pdf",
+  "description": "Simple invoice overlay template (mm, top-left origin)",
+  "fields": [
+    {
+      "name": "customer_name",
+      "type": "text",
+      "page": 1,
+      "x": 35,
+      "y": 47,
+      "width": 90,
+      "height": 6,
+      "fontSize": 12
+    },
+    {
+      "name": "invoice_no",
+      "type": "text",
+      "page": 1,
+      "x": 42,
+      "y": 61,
+      "width": 50,
+      "height": 6,
+      "fontSize": 11
+    },
+    {
+      "name": "invoice_date",
+      "type": "date",
+      "page": 1,
+      "x": 30,
+      "y": 68,
+      "width": 40,
+      "height": 6,
+      "fontSize": 11,
+      "dateFormat": "YYYY-MM-DD"
+    },
+    {
+      "name": "amount",
+      "type": "text",
+      "page": 1,
+      "x": 42,
+      "y": 81,
+      "width": 50,
+      "height": 6,
+      "fontSize": 14,
+      "font": "helvetica-bold",
+      "color": "#b71c1c"
+    },
+    {
+      "name": "reference_qr",
+      "type": "qr",
+      "page": 1,
+      "x": 160,
+      "y": 20,
+      "size": 30
+    }
+  ]
+}

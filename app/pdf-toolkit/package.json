@@ -1,0 +1,32 @@
+{
+  "name": "pdf-toolkit",
+  "version": "0.1.0",
+  "description": "Agent-native PDF operations toolkit: inspect, edit, fill, transform, secure, extract, and validate PDF documents through one coherent CLI and API.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "pdf": "dist/pdf.cjs"
+  },
+  "main": "dist/api.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bwip-js": "^4.11.2",
+    "commander": "^14.0.2",
+    "fontkit": "^2.0.4",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.1",
+    "typescript": "^7.0.2"
+  }
+}

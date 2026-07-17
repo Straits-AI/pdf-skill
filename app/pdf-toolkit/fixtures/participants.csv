@@ -1,0 +1,4 @@
+name,invoice_no,invoice_date,amount,reference_qr,customer_name
+Acme Corporation,INV-001,2026-07-01,RM 1,000.00,https://pay.example/INV-001,Acme Corporation
+Globex Sdn Bhd,INV-002,2026-07-02,RM 2,500.00,https://pay.example/INV-002,Globex Sdn Bhd
+Initech LLC,INV-003,2026-07-03,RM 3,750.00,https://pay.example/INV-003,Initech LLC

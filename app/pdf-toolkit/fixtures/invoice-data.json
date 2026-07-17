@@ -1,0 +1,7 @@
+{
+  "customer_name": "Acme Corporation",
+  "invoice_no": "INV-2026-0042",
+  "invoice_date": "2026-07-16",
+  "amount": "RM 12,450.00",
+  "reference_qr": "https://pay.example/INV-2026-0042"
+}

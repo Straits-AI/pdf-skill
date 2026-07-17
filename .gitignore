@@ -1,0 +1,4 @@
+node_modules/
+app/pdf-toolkit/dist/
+.DS_Store
+*.log
